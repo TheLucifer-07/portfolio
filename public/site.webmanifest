@@ -1,0 +1,17 @@
+{
+  "name": "Hema Chandu Animireddy | AI & Full Stack Developer",
+  "short_name": "Chandu",
+  "description": "Portfolio of Hema Chandu Animireddy, an AI and full-stack developer.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#0D0D10",
+  "theme_color": "#0D0D10",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

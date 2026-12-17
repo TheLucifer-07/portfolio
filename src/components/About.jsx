@@ -1,93 +1,62 @@
-import React from "react";
-import myPhoto from "../assets/my-photo.PNG";
+import { useState } from "react";
+import { journey, site } from "../data/site";
+import { collegeContest } from "../data/problemSolving";
+import MaskTitle from "./MaskTitle";
+import Parallax from "./Parallax";
+import Reveal from "./Reveal";
+
+const facts = [
+  ["Studying", `${site.education.degree}, ${site.education.school}`],
+  ["Graduating", `${site.education.expected} · CGPA ${site.education.cgpa}`],
+  ["Based in", "Visakhapatnam, India"],
+  ["Direction", "A software engineering internship, then real products"],
+];
+const hackathons = [
+  "EduNexes: HackerRank hackathon at MVGR, built independently.",
+  "Relay: WoW hackathon at GITAM, Visakhapatnam.",
+  "Hailey: online Metropolis hackathon, a team of five.",
+];
 
 function About() {
-  const items = [
-    {
-      title: "Frontend",
-      desc: "Crafting clean, high-performance interfaces with React and modern UI principles.",
-    },
-    {
-      title: "Backend",
-      desc: "Designing scalable APIs and systems using Node.js and MongoDB.",
-    },
-    {
-      title: "Problem Solving",
-      desc: "Strong foundation in DSA with a focus on logical and efficient solutions.",
-    },
-    {
-      title: "AI & Data Science",
-      desc: "Exploring intelligent systems and data-driven applications.",
-    },
-  ];
-
+  const [failed, setFailed] = useState(false);
+  const { portrait } = site;
   return (
-    <section className="section-shell relative overflow-hidden">
-      <div className="section-glow top-[8%] left-[8%]" />
-
-      <div className="section-head">
-        <p data-reveal className="section-kicker">
-          Crafted Foundations
-        </p>
-        <h2 data-reveal className="section-title" style={{ transitionDelay: "80ms" }}>
-          About Me
-        </h2>
-        <p data-reveal className="section-copy" style={{ transitionDelay: "160ms" }}>
-          I build modern, scalable and performance-driven web applications with a strong focus on clean UI, system design and real-world impact.
-        </p>
-      </div>
-
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-3 md:gap-10 md:px-6">
-        <div className="order-2 flex flex-col gap-6 md:order-1">
-          {items.slice(0, 2).map((item, index) => (
-            <div
-              key={index}
-              data-reveal
-              className="luxury-card p-6 md:p-7"
-              style={{ transitionDelay: `${120 + index * 80}ms` }}
-            >
-              <h3 className="text-xl font-semibold tracking-tight text-primary">
-                {item.title}
-              </h3>
-              <p className="mt-3 text-sm leading-7 text-secondary">
-                {item.desc}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <div data-reveal className="order-1 flex justify-center md:order-2" style={{ transitionDelay: "220ms" }}>
-          <div className="portrait-frame group">
-            <img
-              src={myPhoto}
-              alt="Hema Chandu"
-              className="h-96 w-72 rounded-[28px] object-cover object-top transition duration-700 ease-luxury group-hover:scale-[1.05] md:h-[460px] md:w-80"
-            />
-            <div className="pointer-events-none absolute inset-0 rounded-[28px] border border-white/[0.45]" />
-            <div className="pointer-events-none absolute inset-0 rounded-[28px] bg-gradient-to-t from-[rgba(10,10,10,0.10)] via-transparent to-[rgba(255,255,255,0.12)] opacity-80" />
+    <section id="about" aria-labelledby="about-title" className="section section--tint">
+      <div className="wrap">
+        <h2 id="about-title" data-section-heading tabIndex={-1} className="sr-only">About {site.name}</h2>
+        <Reveal as="p" delay={0.05} className="about-statement" aria-hidden="true">
+          I turn ideas into working products: a React interface, an API behind it, a database, and <em>an LLM only where it earns its place.</em>
+        </Reveal>
+        <div className="about-grid">
+          <Reveal variant="clip" className="about-portrait">
+            {failed ? (
+              <div className="flex aspect-[4/5] items-center justify-center border border-line text-sm text-muted">Portrait coming soon</div>
+            ) : (
+              <div className="portrait-wrap"><Parallax range={18} scale={1.08}><img src={portrait.src} alt={portrait.alt} width={portrait.width} height={portrait.height} loading="lazy" decoding="async" onError={() => setFailed(true)} className="portrait aspect-[4/5]" /></Parallax></div>
+            )}
+            <dl className="about-facts">{facts.map(([term, value]) => (<div key={term}><dt>{term}</dt><dd>{value}</dd></div>))}</dl>
+          </Reveal>
+          <div className="about-text">
+            <Reveal className="space-y-5 text-lg leading-relaxed text-muted">
+              <p><span className="text-fg">I&rsquo;m {site.name}.</span> Most of what I&rsquo;ve built came out of hackathons and personal experiments, and I&rsquo;ve used AI coding tools along the way. The skill I&rsquo;m working hardest on is the one that matters most for an engineer: being able to explain, debug and change every part of a system myself.</p>
+              <p>I lead the Full Stack Development team in our college&rsquo;s Matrix Club: I plan workshops and learning roadmaps, coordinate members, guide project work and teach web development fundamentals to juniors. {collegeContest.title}: {collegeContest.result}.</p>
+            </Reveal>
+            <h3 className="subhead">Hackathons</h3>
+            <Reveal as="ul" className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted marker:text-accent">{hackathons.map((h) => <li key={h}>{h}</li>)}</Reveal>
+            <p className="mt-2 text-xs text-muted">Build experiences, not awards.</p>
+            <h3 className="subhead">Journey so far</h3>
+            <ol className="timeline mt-5">
+              {journey.map((item, i) => (
+                <Reveal as="li" key={item.what} delay={i * 0.05} y={16} className="timeline-item">
+                  <p className="timeline-when">{item.when}</p><p className="font-display text-2xl">{item.what}</p><p className="text-sm text-muted">{item.note}</p>
+                </Reveal>
+              ))}
+            </ol>
+            <p className="mt-1 text-xs text-muted">Project months are each repository&rsquo;s first-commit month.</p>
           </div>
-        </div>
-
-        <div className="order-3 flex flex-col gap-6">
-          {items.slice(2, 4).map((item, index) => (
-            <div
-              key={index}
-              data-reveal
-              className="luxury-card p-6 md:p-7"
-              style={{ transitionDelay: `${260 + index * 80}ms` }}
-            >
-              <h3 className="text-xl font-semibold tracking-tight text-primary">
-                {item.title}
-              </h3>
-              <p className="mt-3 text-sm leading-7 text-secondary">
-                {item.desc}
-              </p>
-            </div>
-          ))}
         </div>
       </div>
     </section>
   );
 }
-
 export default About;

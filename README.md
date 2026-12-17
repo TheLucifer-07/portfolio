@@ -1,128 +1,85 @@
-<div align="center">
-  <h1>🌐 Portfolio Website (v2)</h1>
-  <h3>Hemachandu Animireddy</h3>
-  <p>Full-Stack Developer | AI & Data Science Student</p>
-  <p>Building scalable applications and solving real-world problems with clean UI & performance</p>
-  <a href="https://www.linkedin.com/in/hemachandu-animireddy/">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
-  </a>
-  <a href="mailto:hemachanduanimireddy@gmail.com">
-    <img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" />
-  </a>
-  <a href="https://github.com/TheLucifer-07">
-    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
-  </a>
-</div>
+# Hema Chandu Animireddy: The Portfolio Console (single page)
 
----
+React, JavaScript (JSX), Vite and Tailwind CSS v3. No TypeScript.
 
-## 🚀 Live Demo
-🔗 https://portfolio-3005.vercel.app
+## Run
 
----
+```bash
+npm install
+npm run dev        # development server
+npm run build      # production build into dist/
+npm run preview    # serve the build locally
+npm run lint
+```
 
-## 👋 About This Project
-A modern, responsive portfolio website built to showcase my work, skills, and projects.
-### ✨ Highlights
-- Premium UI/UX design  
-- Smooth animations and transitions  
-- Fully responsive (mobile-first)  
-- Clean and scalable architecture  
-- Resume integration
+## Design system
 
----
+One accent family (garnet) on graphite ink and warm ivory, in two separately art-directed themes. Display type is Bricolage
+Grotesque, body type is Hanken Grotesk, and the console screen uses Courier New. Tokens (colour, type, spacing, easing) are at
+the top of `src/index.css`; the console follows the same tokens, including its own light-theme artwork
+(`device-light-*.webp`, generated from the original), key colours, screen ink and LED.
 
-## 🛠️ Tech Stack
-### Frontend
-React • Tailwind CSS • JavaScript  
-### Backend
-Node.js • Express.js  
-### Database
-MongoDB • Firebase  
-### Tools
-Git • GitHub • Vite • Vercel 
+Brand: the monogram is a keycap holding a letter C and a caret (`public/favicon.svg`, also drawn inline by `BrandMark`).
+Icons, the Apple touch icon, the maskable icon, the manifest and the social image are in `public/`.
 
----
+## Motion
 
-## 📂 Project Structure
+One easing curve (`--ease`, in `src/lib/motion.js` and `src/index.css`) and three durations, used everywhere. Each piece of motion
+explains something: where you are (a nav indicator that slides to the active section), what changed (a circular theme reveal
+from the switch, a skills detail panel that swaps), what is interactive (a console that leans toward the pointer, a pointer
+spotlight on screenshots), and how far you have read (the progress line and the back-to-top ring).
 
-portfolio/
-├── public/                      # Static assets
-│   ├── Hema_Chandu_Resume.pdf
-│   ├── favicon.svg
-│   └── icons.svg
-│
-├── src/                         # Main source code
-│   ├── components/              # Reusable UI components
-│   │   ├── Navbar.jsx
-│   │   ├── Hero.jsx
-│   │   ├── About.jsx
-│   │   ├── Skills.jsx
-│   │   ├── Projects.jsx
-│   │   ├── Contact.jsx
-│   │   └── Footer.jsx
-│   │
-│   ├── pages/                   # Page structure
-│   │   └── Home.jsx
-│   │
-│   ├── assets/                  # Images & media
-│   │   ├── aqi.png
-│   │   ├── edunexes.png
-│   │   ├── shopeasy.png
-│   │   └── my-photo.PNG
-│   │
-│   ├── App.jsx                  # Root component
-│   ├── main.jsx                 # Entry point
-│   └── index.css                # Global styles
-│
-├── tailwind.config.js           # Tailwind configuration
-├── vite.config.js               # Vite configuration
-├── package.json                 # Dependencies
-└── README.md
+| Pattern | Where |
+|---|---|
+| Eased, interruptible scrolling that lands on the section heading | `src/lib/scroll.js` |
+| Scroll reveals, image wipes, masked headlines (one shared observer, class toggles only) | `src/lib/inview.js`, `Reveal`, `MaskTitle` |
+| Count-up numbers (final value for screen readers) | `CountUp` |
+| Hero depth, tilt and one-time light sweep (CSS variables, no library) | `Hero`, `ConsoleDevice` |
+| Theme reveal through the View Transitions API, with a fade fallback | `ThemeToggle` |
+| Case-study expansion, skills detail swap, parallax | Framer Motion, below-the-fold chunk only |
 
----
+Every animation has a `prefers-reduced-motion` version: content is shown in its final state, scrolling jumps, and nothing moves.
 
-## 📌 Featured Projects
-### 🌍 AQI Predictor
-- AI-powered air quality prediction platform  
-- LSTM-based forecasting  
-- Real-time dashboards & analytics  
-### 🤖 EduNexes
-- AI-powered student productivity system  
-- Chat, notes generation, resume analysis  
-- Gemini API integration  
-### 🛒 ShopEasy
-- Responsive e-commerce UI built with Tailwind CSS
+## Performance and loading
 
----
-## 📄 Resume
-👉 [View Resume](/public/Hema_Chandu_Resume.pdf)
+The first screen has no animation library. Everything below it is a separate chunk (`src/pages/Below.jsx`) that mounts after
+the first paint, one section at a time; a direct link or a key press mounts it at once. Scroll reveals use one shared
+IntersectionObserver (`src/lib/inview.js`). Console images are served at 768, 1152 and 1536 px.
 
----
+## Security
 
-## 🚀 Version History
-- **v1.0** – Initial portfolio  
-- **v2.0** – Complete redesign with improved UI/UX, animations, and projects
-  
----
+`npm audit` reports 0 vulnerabilities (all and production-only). Fixes were applied with a plain `npm audit fix` (no `--force`);
+`package.json` ranges are unchanged. New advisories appear over time, so re-run `npm audit` before each deploy. No API keys or
+credentials are in the repository, and the client reads no environment variables. `.env*` files are git-ignored. `vercel.json`
+adds standard security headers.
 
-## 📫 Connect With Me
-<div align="center">
-  <a href="https://www.linkedin.com/in/hemachandu-animireddy/">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
-  </a>
-  <a href="mailto:hemachanduanimireddy@gmail.com">
-    <img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" />
-  </a>
-  <a href="https://github.com/TheLucifer-07">
-    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
-  </a>
-</div>
+## Page structure
 
----
+One continuous page: hero (the console) then Projects, About, Skills, Certifications, What I Do, Let's Connect and the footer.
+Section ids (labels differ from ids): `projects`, `about`, `skills`, `problem-solving`, `certifications`, `what-i-do`, `connect`. The device keys, the sticky navbar, the
+scroll cue and the footer all use one scroll handler (`src/pages/Home.jsx`). There are no dialogs.
 
-<div align="center">
-  <p><i>"Code is where logic meets creativity."</i></p>
-  <p><b>⭐ Star this repo if you like it</b></p>
-</div>
+## Themes
 
+Dark and light tokens live in `src/index.css` (`:root[data-theme]`). A first visit is always dark; `index.html` applies the
+saved choice before first paint. The device keeps the same physical colours in both themes.
+
+## How the device works
+
+The original artwork (`public/assets/console/device.webp`, from `docs/reference/device-reference.png`) is a plain image.
+Everything interactive is real HTML positioned over it in the artwork's own 1536 x 1024 coordinate system and scaled with
+container-query units (`cqw`), so the screen, keys and artwork cannot drift apart.
+
+| What | Where |
+|---|---|
+| Key positions, colours, destinations, screen box | `src/data/consoleKeys.js` |
+| Screen script: first-load introduction, settled identity, hover titles | `src/hooks/useConsoleScreen.js` |
+| One key (a link with a fixed hit area and a moving face) | `src/components/Keycap.jsx` |
+| Device, idle wave, hover and focus wiring | `src/components/ConsoleDevice.jsx` |
+| Profile, links, portrait path, journey | `src/data/site.js` |
+| CodeChef and LeetCode snapshots (dated; edit here) | `src/data/problemSolving.js` |
+| Technology to project map | `src/data/skillMap.js` |
+| Projects, certificates, skills, process | `src/data/projects.js`, `certifications.js`, `tech.js`, `process.js` |
+
+Images live in `public/assets/{console,projects,certifications,profile}/`; replace a file with the same name to update it.
+The résumé is `public/Hema_Chandu_Resume.pdf`. Required environment variables: none.
